@@ -6,13 +6,14 @@ on:
 
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           submodules: recursive
 
       - name: Build docs
-        uses: TinyTapeout/tt-gds-action/docs@ttihp26a
-
+        uses: TinyTapeout/tt-gds-action/docs@ttboat26
+        with:
+          pdk: gf180mcuD

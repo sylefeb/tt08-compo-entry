@@ -14,6 +14,8 @@ You can also include images in this folder and reference them in the markdown. E
 
 This demo is running on hardware -- ASIC, an actual chip! -- in ~3400 gates. There's no cpu/gpu/ram, and it fits on 161x225 μm (130nm fab): [3d view of the chip](https://legacy-gltf.gds-viewer.tinytapeout.com/?model=https://sylefeb.github.io/tt08-compo-entry/tinytapeout.gds.gltf). Below is a simulation of the video and audio output showing the entire demo loop. This is all made possible thanks to [TinyTapeout](https://tinytapeout.com/).
 
+**[Update, February 2026]** Warp won [1st in Graphics, 3rd Most Useful](https://tinytapeout.com/competitions/demoscene-tt08-winners/) at the tt08 demo scene competition!
+
 > Please make sure to watch the demo for a few minutes as various effects play
 > out before it loops. At start it waits for a few seconds to ensure VGA sync is
 > achieved.
@@ -87,10 +89,10 @@ the `a_inc` expression.
 Now that we have $atan$ and $1/length$, how do we turn that into an actual tunnel effect? Here are the various effects:
 
 <div align="center">
-<img src="2.gif" alt="tunnel effect 1" width="120px">
-<img src="3.gif" alt="tunnel effect 2" width="120px">
-<img src="4.gif" alt="tunnel effect 3" width="120px">
-<img src="5.gif" alt="tunnel effect 4" width="120px">
+<img src="2.jpg" alt="tunnel effect 1" width="120px">
+<img src="3.jpg" alt="tunnel effect 2" width="120px">
+<img src="4.jpg" alt="tunnel effect 3" width="120px">
+<img src="5.jpg" alt="tunnel effect 4" width="120px">
 </div>
 
 They are all produced from the base $atan$ and $1/length$ values. However there are multiple tricks at play. But first the basics: the tunnel is drawn with a 'procedural' texture generated from $uv$ coordinates. The $uv$ coordinates for the texture are directly $(atan,1/length)$. The textures are obtained by combining these $uv$ values, for instance the third 'square plates' effect is based on a simple `u ^ v` (xor) of the coordinates.
@@ -194,10 +196,10 @@ Final note: You might have noticed the audio unit outputs both `audio1` (the act
 
 The design reached a very high density, **95.62%** utilization. This may be due to the pipelined nature of its core computations? In any case it's pretty cool as it means it uses almost every bit of available space!
 
-The chip is shown below but also check out the [3D view](https://legacy-gltf.gds-viewer.tinytapeout.com/?model=https://sylefeb.github.io/tt08-compo-entry/tinytapeout.gds.gltf).
+The chip is shown below (original, tt08 version).
 
 <div align="center">
-    <img src="chip.png" alt="Image of the chip" width="700px">
+    <img src="chip.jpg" alt="Image of the chip" width="700px">
 </div>
 
 ## Further reading
